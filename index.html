@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vishonika · ePortfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, warm, a little playful — a personal scrapbook rather than a CV
+   IDEA: a photo album; polaroids with handwritten captions, chapters like album pages
+   PICTURE: her portrait in an arch, then a swipeable polaroid carousel of real moments
+   COLOUR and TYPE: soft sage ground, deep green ink, blush and mist-blue fields; DM Serif Display + DM Sans + Caveat captions
+   LAYOUT: hero, carousel band, then alternating sage / blush / mist bands to a deep green footer */
+:root{color-scheme:light dark;
+--bg:light-dark(#eef1ea,#161d19);--ink:light-dark(#26322c,#e9eee8);--mute:light-dark(#56655d,#a9b8ae);
+--sage:light-dark(#dbe4d8,#1f2a24);--deep:#3f5a4c;--blush:light-dark(#f3e1da,#2a2220);--mist:light-dark(#e1e8ef,#1c2329);
+--card:light-dark(#fbfcf9,#202923);--line:light-dark(#c9d4c8,#34443a);--rose:light-dark(#b9686a,#e3a3a2)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(34px,5vw,50px)}h3{font-size:25px;line-height:1.15}
+h2 em{font-style:italic;color:var(--rose)}
+p{margin:.5em 0;max-width:68ch}
+a{color:inherit}
+img{display:block;max-width:100%}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.kick{font-family:Caveat,cursive;font-size:26px;color:var(--rose);margin:0 0 4px}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+.scroll{overflow-x:auto}.scroll a{flex:none}
+
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:4px;padding:8px max(5vw,16px);max-width:1290px;margin:0 auto;scrollbar-width:none}
+nav a{text-decoration:none;font-weight:500;font-size:15px;padding:0 14px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
+nav a:hover,nav a:focus-visible{background:var(--sage);outline:none}
+nav .me{font-family:"DM Serif Display",serif;font-size:22px}
+
+/* hero */
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.hero h1{font-size:clamp(60px,10vw,120px)}
+.hero h1 em{color:var(--rose)}
+.lede{font-size:clamp(18px,2vw,21px);color:var(--mute)}
+.route{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:20px 0;font-weight:500;font-size:15px}
+.route span{padding:6px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
+.route i{font-style:normal;color:var(--mute)}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;font:500 16px "DM Sans",sans-serif;text-decoration:none;background:var(--deep);color:#f3f6f1;border:1px solid var(--deep);cursor:pointer;transition:transform .2s}
+.btn.alt{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn:hover,.btn:focus-visible{transform:translateY(-2px);outline:none;box-shadow:0 0 0 3px var(--sage)}
+.arch{position:relative;max-width:420px;justify-self:center;width:100%}
+.arch .ph{aspect-ratio:3/4;border-radius:999px 999px 28px 28px;overflow:hidden;background:var(--mist);box-shadow:18px 18px 0 var(--sage)}
+.arch img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.sticker{position:absolute;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 14px;font-size:14px;line-height:1.3;box-shadow:0 8px 24px rgb(0 0 0/.08)}
+.sticker b{display:block;font-family:"DM Serif Display",serif;font-weight:400;font-size:28px;color:var(--deep)}
+:root[data-theme=dark] .sticker b{color:#a8c7b5}
+.s1{left:-8%;bottom:16%;transform:rotate(-4deg)}.s2{right:-6%;top:12%;transform:rotate(3deg)}
+
+/* story photos */
+.pol{background:#fdfdfb;color:#26322c;padding:12px 12px 16px;border-radius:4px;box-shadow:0 12px 30px rgb(30 45 38/.16);margin:0}
+.pol .im{overflow:hidden;background:#e3e8e2}.pol img{width:100%;height:100%;object-fit:cover}
+.pol p{font-family:Caveat,cursive;font-size:23px;line-height:1.15;margin:12px 4px 0}
+.tilt{transform:rotate(2deg);max-width:420px;justify-self:center}.tilt .im{aspect-ratio:4/3}
+.tool{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:center}
+.pics img{box-shadow:0 10px 26px rgb(30 45 38/.14);border:8px solid #fdfdfb;border-radius:6px}
+.pics img:nth-child(1){transform:rotate(-1.5deg)}.pics img:nth-child(2){transform:rotate(1.5deg)}
+.cgrid .card .im{aspect-ratio:4/3}
+
+/* timeline */
+.tl{list-style:none;padding:0;margin:30px 0 0;border-top:1px solid var(--line)}
+.tl>li{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr) minmax(0,1.3fr);gap:8px 32px;padding:24px 0;border-bottom:1px solid var(--line);align-items:start}
+.when{font-size:14px;font-weight:700;color:var(--rose);white-space:nowrap;padding-top:6px}
+.tl h3{font-size:24px;margin:0}
+.tl .org{font-weight:500;color:var(--mute);margin:4px 0 0}
+.tl ul{margin:0;padding-left:18px;font-size:16px}
+@media(max-width:760px){.tl>li{grid-template-columns:minmax(0,1fr)}.when{padding-top:0}}
+
+/* projects */
+.proj{background:var(--mist)}
+.feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;margin-top:30px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;display:flex;flex-direction:column}
+.card .im{aspect-ratio:16/10;overflow:hidden}.card .im img{width:100%;height:100%;object-fit:cover}
+.card .bd{padding:22px 24px 24px;display:flex;flex-direction:column;gap:6px;flex:1}
+.tag{align-self:flex-start;font-size:13px;font-weight:700;padding:4px 12px;border-radius:999px;background:var(--sage)}
+.card ul{margin:4px 0;padding-left:18px}
+.nums{display:flex;gap:22px;margin:8px 0}
+.nums b{display:block;font-family:"DM Serif Display",serif;font-weight:400;font-size:34px;line-height:1;color:var(--deep)}
+:root[data-theme=dark] .nums b{color:#a8c7b5}
+.nums span{font-size:13px;color:var(--mute)}
+a.go{margin-top:auto;padding-top:8px;font-weight:700;color:var(--rose);min-height:44px;display:inline-flex;align-items:center}
+.smart{background:var(--deep);color:#eef3ee;border-color:var(--deep)}
+.smart .tag{background:#cfe0d3;color:#26322c}.smart a.go{color:#f2c9c0}
+.smart .big{font-family:"DM Serif Display",serif;font-size:clamp(28px,3vw,36px);line-height:1.1;margin:6px 0}
+.ghead{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-top:44px}
+.repos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin-top:18px}
+.repos a,.repos .nolink{display:flex;flex-direction:column;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px 24px;text-decoration:none;transition:transform .2s}
+.repos a:hover,.repos a:focus-visible{transform:translateY(-3px);outline:none;box-shadow:0 0 0 3px var(--rose)}
+.repos .nolink{border-style:dashed}
+.repos i{font-style:normal;font-size:13px;font-weight:700;color:var(--rose)}
+.repos b{font-family:"DM Serif Display",serif;font-weight:400;font-size:23px;line-height:1.15}
+.repos span{font-size:15.5px;color:var(--mute)}
+.repos em{font-style:normal;font-size:13px;font-weight:700;margin-top:auto;padding-top:8px}
+.mini{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin-top:22px}
+.mini div{border:1px dashed var(--ink);border-radius:18px;padding:14px 18px;font-size:15px}
+.mini b{display:block;font-size:16px}
+
+/* PVR Nest */
+.nest{background:var(--blush)}
+.visits{display:grid;gap:26px;margin-top:30px}
+.visit{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(18px,3vw,40px);align-items:center}
+.visit:nth-child(even){grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
+.visit:nth-child(even):not(.solo) .pics{order:2}
+.pics{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pics img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:18px}
+.pics img:only-child,.pics img:nth-child(3){grid-column:span 2;aspect-ratio:16/10}
+.visit.solo{grid-template-columns:minmax(0,1fr);padding:4px 0}
+.step{font-family:Caveat,cursive;font-size:24px;color:var(--rose)}
+.loop{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;font-size:15px}
+.loop span{background:var(--card);border-radius:999px;padding:6px 14px;border:1px solid var(--line)}
+.sun{width:100%;border-radius:18px;aspect-ratio:16/10;background:var(--card);border:1px dashed var(--rose);display:grid;place-items:center;padding:20px;text-align:center}
+.sun p{font-family:"DM Serif Display",serif;font-size:clamp(24px,3vw,32px);line-height:1.15;margin:0}
+
+/* Malaysia */
+.my .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:center}
+.my .pol{transform:rotate(-2deg);max-width:520px}
+.my .pol .im{aspect-ratio:1.1/1}
+.stops{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:12px}
+.stops li{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 18px}
+.stops b{display:block}
+
+/* clubs */
+.clubs{background:var(--sage)}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:18px;margin-top:30px}
+.cgrid .card .bd{gap:8px}
+.rt{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:0;align-items:start}
+.rtimg{margin:20px;transform:rotate(-1.5deg)}.rtimg .im{aspect-ratio:1014/1599}
+.rt .q{border-radius:18px;margin:0 24px 24px}
+.rt .q{background:var(--mist);padding:24px;display:grid;gap:10px;align-content:center}
+.rt .q div{background:var(--card);border-radius:14px;padding:10px 14px;font-size:15px}
+
+/* skills */
+.skills{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.skills span{padding:8px 16px;border-radius:999px;border:1px solid var(--line);font-weight:500;font-size:15px;background:var(--card)}
+.skills span:nth-child(3n){background:var(--blush)}.skills span:nth-child(4n){background:var(--mist)}
+.edu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:28px}
+.edu div{border-left:3px solid var(--rose);padding:4px 0 4px 16px}
+.edu small{color:var(--mute);font-size:14px}
+
+footer{background:var(--deep);color:#eef3ee;text-align:center}
+footer .btn{background:#eef3ee;color:#26322c;border-color:#eef3ee}
+footer .btn.alt{background:transparent;color:#eef3ee;border-color:#eef3ee}
+footer .btns{justify-content:center}
+footer .addr{font-size:15px;opacity:.8;margin:18px auto 0}
+
+/* quirk */
+h2 em{text-decoration:underline wavy color-mix(in srgb,var(--rose) 55%,transparent);text-decoration-thickness:2px;text-underline-offset:8px}
+.kick::before{content:"✦ ";font-size:.8em}
+.pol,.card{position:relative}
+.pol::before,.card:not(.rt):has(.im)::before{content:"";position:absolute;top:-10px;left:50%;width:92px;height:24px;transform:translateX(-50%) rotate(-3deg);background:color-mix(in srgb,var(--blush) 80%,transparent);border:1px solid rgb(0 0 0/.05);z-index:2;opacity:.9}
+.card:nth-child(even):has(.im)::before{background:color-mix(in srgb,var(--mist) 85%,transparent);transform:translateX(-50%) rotate(4deg)}
+.card .im{overflow:hidden;border-radius:24px 24px 0 0}
+.card{overflow:visible}
+.tag{transition:transform .2s}.card:hover .tag,.sticker:hover{transform:rotate(-4deg) scale(1.06)}
+.sticker{transition:transform .25s}
+.note-me{position:absolute;left:-24%;top:20%;font-family:Caveat,cursive;font-size:26px;color:var(--rose);transform:rotate(-8deg);margin:0;display:flex;align-items:end;gap:2px}
+.doodle{position:absolute;color:var(--rose);opacity:.7}.d1{width:34px;right:-4%;bottom:6%}.d2{width:22px;left:4%;top:4%;color:var(--deep)}
+.marq{background:var(--deep);color:#eef3ee;overflow:hidden;padding:14px 0;transform:rotate(-1deg) scale(1.02);margin:8px 0}
+.mtrack{display:flex;width:max-content;animation:slide 38s linear infinite}
+.mtrack span{font-family:Caveat,cursive;font-size:26px;padding:0 26px;white-space:nowrap}
+.mtrack span::after{content:"✦";margin-left:52px;color:#f2c9c0;font-family:"DM Sans",sans-serif;font-size:16px}
+@keyframes slide{to{transform:translateX(-50%)}}
+.postit{position:absolute;right:14px;top:14px;z-index:3;background:#ffe9a8;color:#3a3220;font-family:Caveat,cursive;font-size:24px;padding:6px 14px;transform:rotate(6deg);box-shadow:2px 4px 10px rgb(0 0 0/.15)}
+.repos a:hover b{text-decoration:underline wavy var(--rose) 1.5px;text-underline-offset:5px}
+@media(max-width:1000px){.note-me{display:none}}
+@media(prefers-reduced-motion:reduce){.mtrack{animation:none;flex-wrap:wrap;width:auto}}
+
+@media(max-width:860px){
+ .hero .wrap,.my .wrap,.feat,.visit,.visit:nth-child(even),.rt,.tool{grid-template-columns:minmax(0,1fr)}
+ .visit:nth-child(even) .pics{order:0}
+ .arch{max-width:330px}.s1{left:-2%}.s2{right:-2%}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.repos a{transition:none}.pol,.btn{transition:none}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Sections"><div class="scroll">
+ <a class="me" href="#top">V.</a>
+ <a href="#work">Work</a><a href="#projects">Projects</a>
+ <a href="#pvr-nest">PVR Nest</a><a href="#malaysia">Malaysia</a><a href="#clubs">Clubs</a>
+ <a href="#skills">Skills</a><a href="#contact">Say hi</a>
+</div></nav>
+
+<header class="band hero" id="top">
+ <div class="wrap">
+  <div>
+   <p class="kick">hello there, I'm</p>
+   <h1>Vishonika<em>.</em></h1>
+   <p class="lede">A proposal writer turned PGDM student at FIIB, New Delhi. I like turning messy problems into clear plans, whether it's a government tender, an AI shopping assistant or a stock-market game.</p>
+   <div class="route" aria-label="Where I've been">
+    <span>Hanumangarh</span><i>→</i><span>Chandigarh</span><i>→</i><span>New Delhi</span><i>→</i><span>Kuala Lumpur</span>
+   </div>
+   <div class="btns">
+    <a class="btn" href="#work">Read my story</a>
+    <a class="btn alt" href="https://www.linkedin.com/in/vishonika-b9475b228/">LinkedIn ↗</a>
+    <a class="btn alt" href="https://github.com/vishonikachoudhary-pixel">GitHub ↗</a>
+   </div>
+  </div>
+  <div class="arch">
+   <div class="ph"><img src="img/portrait.jpg" alt="Portrait of Vishonika in a navy blazer"></div>
+   <div class="sticker s2"><b>80+</b>proposals written</div>
+   <div class="sticker s1"><b>Bullsy</b>my idea, now live</div>
+   <p class="note-me" aria-hidden="true">that's me! <svg viewBox="0 0 60 40" width="54" height="36"><path d="M4 8 C 24 2, 44 10, 50 30 M50 30 l-10 -4 M50 30 l3 -10" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></p>
+   <svg class="doodle d1" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2 L24 16 L38 20 L24 24 L20 38 L16 24 L2 20 L16 16 Z" fill="currentColor"/></svg>
+   <svg class="doodle d2" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4 L23 17 L36 20 L23 23 L20 36 L17 23 L4 20 L17 17 Z" fill="currentColor"/></svg>
+  </div>
+ </div>
+</header>
+
+<div class="marq" aria-label="Fun facts"><div class="mtrack">
+ <span>80+ proposals written</span><span>1 stock-market game, my idea</span><span>2 didis turned teachers</span><span>1 Best Dressed sash</span><span>NCC B certificate</span><span>Hanumangarh → Kuala Lumpur</span><span>Malaysia, September 2026</span>
+ <span aria-hidden="true">80+ proposals written</span><span aria-hidden="true">1 stock-market game, my idea</span><span aria-hidden="true">2 didis turned teachers</span><span aria-hidden="true">1 Best Dressed sash</span><span aria-hidden="true">NCC B certificate</span><span aria-hidden="true">Hanumangarh → Kuala Lumpur</span><span aria-hidden="true">Malaysia, September 2026</span>
+</div></div>
+
+<section class="band" id="work">
+ <div class="wrap">
+  <p class="kick">chapter one · the day jobs</p>
+  <h2>Where I've <em>worked</em> (and written a lot)</h2>
+  <ol class="tl">
+   <li><span class="when">May 2025 – Oct 2025</span><div><h3>Proposal Writer</h3><p class="org">Lochan &amp; Co</p></div>
+    <ul><li>Prepared 80+ financial proposals for national and international projects</li><li>Built costing models, remuneration structures and EOIs</li><li>Worked with technical teams to submit on time</li></ul></li>
+   <li><span class="when">Jun 2024 – Apr 2025</span><div><h3>Consultant</h3><p class="org">Synergy Technofin Pvt. Ltd.</p></div>
+    <ul><li>Prepared proposals and budgets for agriculture-sector projects</li><li>Tracked government tenders and analysed opportunities</li><li>Managed clients and tailored proposals to each</li></ul></li>
+   <li><span class="when">Nov 2022 – Jan 2023</span><div><h3>Volunteer</h3><p class="org">The Pahadi Tribe</p></div>
+    <ul><li>Handled client interactions</li><li>Supported digital marketing campaigns</li></ul></li>
+   <li><span class="when">Sep 2022 – Oct 2022</span><div><h3>Marketing Intern</h3><p class="org">Flawsome Media</p></div>
+    <ul><li>Pitched digital marketing services to 30+ businesses</li><li>Kept a database of 150+ prospects</li></ul></li>
+  </ol>
+ </div>
+</section>
+
+<section class="band proj" id="projects">
+ <div class="wrap">
+  <p class="kick">chapter two · things I've built</p>
+  <h2>Stuff I'm weirdly <em>proud</em> of</h2>
+  <div class="feat">
+   <article class="card">
+    <div class="im"><span class="postit" aria-hidden="true">my idea!</span><img src="img/bullsy-stall.jpg" alt="Vishonika at the Bullsy stall beside the Beat the market poster"></div>
+    <div class="bd">
+     <span class="tag">My idea · FIIB showcase</span>
+     <h3>Bullsy: beat the market</h3>
+     <p>A stock-market game I came up with to make investing less scary for beginners. Virtual cash, real stocks, breaking news every round, and an AI coach at the end. Tushar Thakur, Ankesh Kumar and Swati Bahety supported me in building it.</p>
+     <div class="nums"><div><b>15</b><span>stocks</span></div><div><b>5</b><span>sectors</span></div><div><b>8</b><span>news rounds</span></div></div>
+     <p>Shown at the CIET · FIIB Gamified AI Business Projects Showcase, and tested by 10 corporate professionals and about 20 FIIB students.</p>
+     <a class="go" href="https://bullsy-xs39.onrender.com">Play Bullsy ↗</a>
+    </div>
+   </article>
+   <article class="card smart">
+    <div class="bd">
+     <span class="tag">AI capstone · DMart</span>
+     <h3>SmartCart</h3>
+     <p class="big">An AI shopping assistant that makes a big DMart store quicker to shop.</p>
+     <ul>
+      <li>Helps shoppers find products, plan their route through the store, build shopping lists and compare product info</li>
+      <li>Each of us built a prototype bot; we scored them on eight criteria and merged the best into one</li>
+      <li>Built-in guardrails: no invented stock claims, no pricing decisions, no replacing staff, and a human always in charge</li>
+      <li>We audited 29 evidence requirements and recommended a controlled pilot before any full rollout</li>
+     </ul>
+     <a class="go" href="https://gemini.google.com/gem/10UJo2aA2fclsXvnl9LR5S-REZpTQBIHv?usp=sharing">Try SmartCart ↗</a>
+    </div>
+   </article>
+  </div>
+  <div class="ghead"><h3>On GitHub</h3><a class="btn alt" href="https://github.com/vishonikachoudhary-pixel">See my GitHub ↗</a></div>
+  <div class="repos">
+   <a href="https://github.com/vishonikachoudhary-pixel/vishonika-ev-charging-analysis"><i>Data Analytics for Managers</i><b>What drives energy sold per EV charging session?</b>
+    <span>I cleaned real session-level charging data, drew 14 charts and compared two regression models. The better one shows that charger speed changes everything: each extra minute adds about 0.07 kWh on a slow charger but about 0.20 kWh on a fast one.</span><em>Python · regression · Jupyter</em></a>
+   <a href="https://github.com/vishonikachoudhary-pixel/Team5-DAM-Capstone-Flight-Delays"><i>Data Analytics capstone</i><b>Where do flight delays come from?</b>
+    <span>A team capstone on 2.3 million US domestic flights (Sep–Dec 2025), answering where an airline's operations centre should put its spare aircraft, standby crew and schedule buffers.</span><em>Python · SQL · Google Colab</em></a>
+   <a href="https://github.com/vishonikachoudhary-pixel/Student-Depression-Detection-Dataset"><i>Case-based assessment</i><b>Student depression detection</b>
+    <span>My individual case assessment for Data Analytics for Managers Using Python, exploring a student depression detection dataset to see which factors stand out.</span><em>Python · Jupyter</em></a>
+   <a href="https://vishonikachoudhary-pixel.github.io/Noorfit-/"><i>AI for business</i><b>Noorish by Priya</b>
+    <span>An AI solution I proposed for a custom clothing brand. Open the live prototype.</span><em>Live site ↗</em></a>
+  </div>
+ </div>
+</section>
+
+<section class="band nest" id="pvr-nest">
+ <div class="wrap">
+  <p class="kick">chapter three · three visits, one centre</p>
+  <h2>With <em>PVR Nest</em> at Garima Griha</h2>
+  <p>PVR Nest runs Garima Griha, a toilet, women's empowerment centre and public service centre. I went back three times, and each visit went a little further.</p>
+  <div class="visits">
+   <div class="visit">
+    <div class="pics"><img src="img/teaching-1.jpg" alt="Vishonika explaining something to a didi at a laptop"><img src="img/teaching-2.jpg" alt="Working through a laptop lesson with a didi"><img src="img/garima-griha.jpg" alt="The team with the two didis outside Garima Griha on teaching day"></div>
+    <div>
+     <p class="step">Visit one</p>
+     <h3>Teaching the teachers</h3>
+     <p>I taught two didis at the centre Canva, Excel and Word, and how to apply for jobs on LinkedIn. They now teach these skills to the students at their centre, so one session keeps going.</p>
+     <div class="loop"><span>I teach 2 didis</span>→<span>they teach their students</span>→<span>skills keep spreading</span></div>
+    </div>
+   </div>
+   <div class="visit solo">
+    <div>
+     <p class="step">Visit two</p>
+     <h3>Listening in Loha Mandi</h3>
+     <p>We ran a survey in Loha Mandi to find out what problems people there face day to day, and how PVR Nest could help solve them.</p>
+    </div>
+   </div>
+   <div class="visit">
+    <div class="pics"><img src="img/toilet-day-team.jpg" alt="Team at Garima Griha beside the World Toilet Day board"><img src="img/toilet-day-group.jpg" alt="Big group of community members and team at World Toilet Day"></div>
+    <div>
+     <p class="step">Visit three</p>
+     <h3>World Toilet Day</h3>
+     <p>We came back for World Toilet Day at Garima Griha, celebrated by PVR Nest with WaterAid India, alongside the women and children of the community.</p>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band my" id="malaysia">
+ <div class="wrap">
+  <figure class="pol" style="margin:0">
+   <div class="im"><img src="img/sunway.jpg" alt="FIIB group on the stairs at Sunway University, Malaysia"></div>
+   <p>Sunway University, Malaysia</p>
+  </figure>
+  <div>
+   <p class="kick">chapter four · September 2026</p>
+   <h2>Global immersion: <em>Malaysia</em></h2>
+   <p>Part of my PGDM at FIIB: a trip to see how business works in another country, up close.</p>
+   <ul class="stops">
+    <li><b>Culture tour</b>Seeing the main attractions and getting a feel for the place</li>
+    <li><b>Industry visit: Royal Selangor</b>The pewter brand, from craft to retail</li>
+    <li><b>Industry visit: Farm Fresh</b>A look inside the dairy company</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section class="band clubs" id="clubs">
+ <div class="wrap">
+  <p class="kick">chapter five · beyond class</p>
+  <h2>Clubs &amp; <em>conversations</em></h2>
+  <div class="cgrid">
+   <article class="card"><div class="im"><img src="img/ncc.jpg" alt="Vishonika in NCC Navy Wing whites outside Mehr Chand Mahajan DAV College for Women" style="object-position:50% 35%"></div><div class="bd">
+    <span class="tag">B certificate holder</span><h3>NCC, Navy Wing</h3>
+    <p>A cadet in the National Cadet Corps Navy Wing at Mehr Chand Mahajan DAV College for Women, Chandigarh, and an NCC <strong>B certificate</strong> holder. That's where the discipline came from.</p></div></article>
+   <article class="card"><div class="im"><img src="img/fiib-class.jpg" alt="Vishonika with her C-ACE team in a classroom"></div><div class="bd">
+    <span class="tag">Honors Program</span><h3>C-ACE, the case competition club</h3>
+    <p>Part of FIIB's Honors Program with C-ACE, cracking business cases and competitions with this team.</p></div></article>
+   <article class="card"><div class="im"><img src="img/fiib-stage.jpg" alt="Vishonika on stage at FIIB receiving her Girl Up badge"></div><div class="bd">
+    <span class="tag">Badge on · Co-head</span><h3>Girl Up club</h3>
+    <p>Got my Girl Up badge on stage, and now I co-head the club, working to bring more outside participation and collaborations to campus.</p></div></article>
+   <article class="card"><div class="im"><img src="img/starwalk.jpg" alt="Vishonika wearing the Best Dressed sash on stage at Starwalk 2026"></div><div class="bd">
+    <span class="tag">Best Dressed</span><h3>Starwalk 2026</h3>
+    <p>FIIB's Bollywood × Hollywood freshers' night, where I walked away with the Best Dressed sash.</p></div></article>
+   <article class="card rt">
+    <figure class="rtimg pol"><div class="im"><img src="img/roundtable.jpg" alt="Roundtable participants at FIIB: a group photo and the discussion around the table"></div><p>Around the table at FIIB</p></figure>
+    <div>
+    <div class="bd">
+     <span class="tag">Roundtable</span>
+     <h3>10 years of India's disability rights law</h3>
+     <p>I was part of a roundtable on the Rights of Persons with Disabilities Act, 2016, convened by FIIB's Center for Responsible Management and the PRME Working Group on Disability, Neurodiversity and Mental Health Inclusion.</p>
+     <p>Guided by Prof. Anica Zeyen, Prof. Kokil Jain and Prof. Snigdha Malhotra, the group looked at how inclusion is really decided by managers: in job descriptions, office design, products and promotions.</p>
+    </div>
+    <div class="q">
+     <div>What has the Act enabled, and what remains untouched?</div>
+     <div>From compliance to inclusion: where do we really stand?</div>
+     <div>What should the next ten years look like?</div>
+    </div>
+    </div>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="skills">
+ <div class="wrap">
+  <div class="tool">
+  <div>
+  <p class="kick">chapter six · the toolkit</p>
+  <h2>My secret <em>superpowers</em></h2>
+  <div class="skills">
+   <span>Case competitions</span><span>Proposal writing</span><span>Tender management</span><span>Financial proposals</span><span>Costing models &amp; EOIs</span>
+   <span>Client relationships</span><span>Business development</span><span>Market research</span><span>Field surveys</span>
+   <span>Digital marketing</span><span>AI prototyping</span><span>Python for data analysis</span><span>MS Excel</span><span>MS Word</span><span>Canva</span>
+   <span>Teaching &amp; training</span><span>Communication</span><span>Leadership</span><span>Discipline (NCC)</span>
+  </div>
+  </div>
+  </div>
+  <div class="edu">
+   <div><b>PGDM</b><br>FIIB, New Delhi<br><small>Ongoing</small></div>
+   <div><b>Bachelor of Commerce</b><br>Mehr Chand Mahajan DAV College for Women, Chandigarh<br><small>2021–2024</small></div>
+   <div><b>Class XII, Commerce</b><br>Banasthali Vidyapith, Rajasthan<br><small>2020–2021</small></div>
+  </div>
+ </div>
+</section>
+
+<footer class="band" id="contact">
+ <div class="wrap">
+  <p class="kick" style="color:#f2c9c0">psst… I don't bite</p>
+  <h2>Got a consulting, business development or marketing role? Let's chat.</h2>
+  <div class="btns" style="margin-top:26px">
+   <a class="btn" href="https://www.linkedin.com/in/vishonika-b9475b228/">Connect on LinkedIn ↗</a>
+   <a class="btn alt" href="https://github.com/vishonikachoudhary-pixel">GitHub ↗</a>
+   <button class="btn alt" type="button" id="copy">Copy my email</button>
+  </div>
+  <p class="addr">vishonikachoudhary@gmail.com · linkedin.com/in/vishonika-b9475b228 · github.com/vishonikachoudhary-pixel</p>
+ </div>
+</footer>
+
+<script>
+{
+ const c=document.getElementById('copy');
+ c.addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText('vishonikachoudhary@gmail.com');c.textContent='Copied!'}
+  catch(e){c.textContent='Email shown below'}
+  setTimeout(()=>c.textContent='Copy my email',2000);
+ });
+}
+</script>
+</body>
+</html>
